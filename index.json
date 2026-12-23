@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "description": "Big Menus Data - List of available content files",
+  "files": [
+    {
+      "name": "test",
+      "type": "menu",
+      "file": "menus/test.json",
+      "description": "Test menu for Big Menus"
+    }
+  ]
+}
