@@ -1,0 +1,29 @@
+{
+  "title": "&1Info del servidor",
+  "rows": 3,
+  "fill": {
+    "material": "NOP"
+  },
+  "items": [
+    {
+      "slot": 13,
+      "material": "BOOK",
+      "name": "&eNormas",
+      "lore": [
+        "&71. Respeta",
+        "&72. No hagas griefing"
+      ]
+    },
+    {
+      "slot": 18,
+      "material": "ARROW",
+      "name": "&aVolver",
+      "actions": [
+        {
+          "type": "open",
+          "value": "tienda"
+        }
+      ]
+    }
+  ]
+}
