@@ -13,6 +13,7 @@ startup and on `/bmenu reload` (GitHub can take a few minutes to serve new chang
 | `spaces` | pixels -> character. Must match the `space` provider in BigMenusTextures. The plugin adds them up to get any offset. |
 | `backgrounds.<id>.char` | character of the image in the pack font |
 | `backgrounds.<id>.width` | visible width of the image in pixels |
+| `backgrounds.<id>.title_center` | if set, titles are centred on this pixel (88 = middle) |
 | `backgrounds.<id>.x` | horizontal offset in pixels (-8 = aligned with the chest) |
 
 Vertical position is `ascent` in `assets/minecraft/font/default.json` (BigMenusTextures).
