@@ -23,6 +23,36 @@
       "width": 176,
       "x": -8,
       "title_center": 88
+    },
+    "generic_1": {
+      "char": "\uf831",
+      "width": 176,
+      "x": -8
+    },
+    "generic_2": {
+      "char": "\uf832",
+      "width": 176,
+      "x": -8
+    },
+    "generic_3": {
+      "char": "\uf833",
+      "width": 176,
+      "x": -8
+    },
+    "generic_4": {
+      "char": "\uf834",
+      "width": 176,
+      "x": -8
+    },
+    "generic_5": {
+      "char": "\uf835",
+      "width": 176,
+      "x": -8
+    },
+    "generic_6": {
+      "char": "\uf836",
+      "width": 176,
+      "x": -8
     }
   },
   "covers": [
