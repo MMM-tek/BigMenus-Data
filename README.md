@@ -10,6 +10,7 @@ startup and on `/bmenu reload` (GitHub can take a few minutes to serve new chang
 ## config.json
 | Key | Meaning |
 |---|---|
+| `covers` | six characters of the pack font, one per row, that draw the slot cover |
 | `spaces` | pixels -> character. Must match the `space` provider in BigMenusTextures. The plugin adds them up to get any offset. |
 | `backgrounds.<id>.char` | character of the image in the pack font |
 | `backgrounds.<id>.width` | visible width of the image in pixels |
@@ -27,6 +28,7 @@ Vertical position is `ascent` in `assets/minecraft/font/default.json` (BigMenusT
 | `rows` | 1-6 |
 | `background` | id from `config.json`; `cofre_doble` is made for 6 rows; if omitted, the generic chest image for `rows` is used |
 | `title_x` | moves the title text, in pixels |
+| `covers` | list of slots whose square is hidden; an item in that slot is drawn on top |
 | `open_sound` | sound played on open |
 | `toggle_hidden` | clicking an item without actions hides / shows it |
 | `fill` | item used in empty slots |
