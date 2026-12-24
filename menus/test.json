@@ -3,14 +3,6 @@
   "rows": 6,
   "background": "cofre_doble",
   "title_x": 0,
-  "toggle_hidden": true,
-  "fill": {
-    "material": "GRAY_STAINED_GLASS_PANE",
-    "name": "&7Slot",
-    "lore": [
-      "&8Click to hide"
-    ]
-  },
   "items": [
     {
       "slot": 22,
@@ -18,7 +10,7 @@
       "name": "&bTest Item",
       "lore": [
         "&7This is a test menu",
-        "&7from Big Menus"
+        "&7Click to toggle the drawn NOP glyph"
       ],
       "glow": true
     }
