@@ -1,12 +1,20 @@
 {
-  "version": 1,
-  "description": "Big Menus Data - List of available content files",
+  "version": 2,
   "files": [
     {
       "name": "test",
       "type": "menu",
-      "file": "menus/test.json",
-      "description": "Test menu for Big Menus"
+      "file": "menus/test.json"
+    },
+    {
+      "name": "tienda",
+      "type": "menu",
+      "file": "menus/tienda.json"
+    },
+    {
+      "name": "info",
+      "type": "menu",
+      "file": "menus/info.json"
     }
   ]
 }

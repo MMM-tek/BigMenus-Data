@@ -1,9 +1,16 @@
 {
-  "name": "test",
-  "title": "Big Menus Test",
-  "size": 54,
-  "custom_gui": true,
-  "description": "Default test menu",
+  "title": "&5Big Menus Test",
+  "rows": 6,
+  "background": "cofre_doble",
+  "title_x": 38,
+  "toggle_hidden": true,
+  "fill": {
+    "material": "GRAY_STAINED_GLASS_PANE",
+    "name": "&7Slot",
+    "lore": [
+      "&8Click to hide"
+    ]
+  },
   "items": [
     {
       "slot": 22,
@@ -12,7 +19,8 @@
       "lore": [
         "&7This is a test menu",
         "&7from Big Menus"
-      ]
+      ],
+      "glow": true
     }
   ]
 }
