@@ -17,12 +17,14 @@ startup and on `/bmenu reload` (GitHub can take a few minutes to serve new chang
 
 Vertical position is `ascent` in `assets/minecraft/font/default.json` (BigMenusTextures).
 
+`generic_1` to `generic_6` are also used by the plugin for chests, ender chests and barrels.
+
 ## Menu
 | Key | Meaning |
 |---|---|
 | `title` | title, with `&` color codes |
 | `rows` | 1-6 |
-| `background` | id from `config.json`; omit for a normal chest (the image is made for 6 rows) |
+| `background` | id from `config.json`; `cofre_doble` is made for 6 rows; if omitted, the generic chest image for `rows` is used |
 | `title_x` | moves the title text, in pixels |
 | `open_sound` | sound played on open |
 | `toggle_hidden` | clicking an item without actions hides / shows it |

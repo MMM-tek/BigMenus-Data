@@ -2,7 +2,7 @@
   "title": "&5Big Menus Test",
   "rows": 6,
   "background": "cofre_doble",
-  "title_x": 0,
+  "title_x": 38,
   "toggle_hidden": true,
   "fill": {
     "material": "GRAY_STAINED_GLASS_PANE",
