@@ -1,5 +1,5 @@
 {
-  "title": "&1Info del servidor",
+  "title": "&1Server Info",
   "rows": 3,
   "fill": {
     "material": "NOP"
@@ -8,20 +8,20 @@
     {
       "slot": 13,
       "material": "BOOK",
-      "name": "&eNormas",
+      "name": "&eRules",
       "lore": [
-        "&71. Respeta",
-        "&72. No hagas griefing"
+        "&71. Be respectful",
+        "&72. No griefing"
       ]
     },
     {
       "slot": 18,
       "material": "ARROW",
-      "name": "&aVolver",
+      "name": "&aBack",
       "actions": [
         {
           "type": "open",
-          "value": "tienda"
+          "value": "shop"
         }
       ]
     }

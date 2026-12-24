@@ -1,0 +1,75 @@
+{
+  "title": "&2Shop",
+  "rows": 6,
+  "background": "cofre_doble",
+  "open_sound": "block.chest.open",
+  "items": [
+    {
+      "slot": 20,
+      "material": "BREAD",
+      "amount": 16,
+      "name": "&6Food",
+      "lore": [
+        "&7Click to check your balance"
+      ],
+      "actions": [
+        {
+          "type": "command",
+          "value": "balance"
+        }
+      ]
+    },
+    {
+      "slot": 24,
+      "material": "DIAMOND_SWORD",
+      "name": "&bWeapons",
+      "actions": [
+        {
+          "type": "message",
+          "value": "&eComing soon, {player}"
+        },
+        {
+          "type": "sound",
+          "value": "entity.villager.no"
+        }
+      ]
+    },
+    {
+      "slot": 45,
+      "material": "ARROW",
+      "name": "&aInfo",
+      "actions": [
+        {
+          "type": "open",
+          "value": "info"
+        }
+      ]
+    },
+    {
+      "slot": 53,
+      "material": "BARRIER",
+      "name": "&cClose",
+      "actions": [
+        {
+          "type": "close"
+        }
+      ]
+    }
+  ],
+  "title_x": 0,
+  "toasts": [
+    0, 1, 2,
+    9, 10, 11,
+    18, 19, 20
+  ],
+  "texts": [
+    {
+      "slot": 4,
+      "text": "100$"
+    },
+    {
+      "slot": 13,
+      "text": "x16"
+    }
+  ]
+}

@@ -7,9 +7,9 @@
       "file": "menus/test.json"
     },
     {
-      "name": "tienda",
+      "name": "shop",
       "type": "menu",
-      "file": "menus/tienda.json"
+      "file": "menus/shop.json"
     },
     {
       "name": "info",
