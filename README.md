@@ -30,7 +30,9 @@ Vertical position is `ascent` in `assets/minecraft/font/default.json` (BigMenusT
 | `title_x` | moves the title text, in pixels |
 | `covers` | list of slots whose square is hidden; an item in that slot is drawn on top |
 | `open_sound` | sound played on open |
-| `toggle_hidden` | clicking an item without actions hides / shows it |
+| `toggle_hidden` | clicking a slot without actions hides / shows it (and its item) |
+| `toasts` | list of slots drawn as a panel with `toast_1`-`toast_9`; use blocks of at least 2x2 |
+| `texts` | list of `{"slot": n, "text": "100$"}`; only `0-9 + - x X $` |
 | `fill` | item used in empty slots |
 | `items` | list of items |
 

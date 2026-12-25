@@ -10,9 +10,10 @@
       "name": "&bTest Item",
       "lore": [
         "&7This is a test menu",
-        "&7Click to toggle the drawn NOP glyph"
+        "&7Click a slot to hide or show it"
       ],
       "glow": true
     }
-  ]
+  ],
+  "toggle_hidden": true
 }
