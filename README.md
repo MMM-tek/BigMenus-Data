@@ -5,6 +5,7 @@ startup and on `/bmenu reload` (GitHub can take a few minutes to serve new chang
 
 - `config.json` - space characters and background images.
 - `index.json` - list of menus.
+- `download.txt` - URL of the resource pack.
 - `menus/*.json` - one file per menu.
 
 ## config.json
@@ -30,9 +31,9 @@ Vertical position is `ascent` in `assets/minecraft/font/default.json` (BigMenusT
 | `title_x` | moves the title text, in pixels |
 | `covers` | list of slots whose square is hidden; an item in that slot is drawn on top |
 | `open_sound` | sound played on open |
-| `toggle_hidden` | clicking a slot without actions hides / shows it (and its item) |
+| `script` | commands run on open or click, see below |
 | `toasts` | list of slots drawn as a panel with `toast_1`-`toast_9`; use blocks of at least 2x2 |
-| `texts` | list of `{"slot": n, "text": "100$"}`; only `0-9 + - x X $` |
+| `texts` | list of `{"slot": n, "text": "&e100$"}`, written with the Minecraft letters |
 | `fill` | item used in empty slots |
 | `items` | list of items |
 
@@ -42,3 +43,25 @@ Item: `slot` (0 to rows*9-1) or `slots` (list), `material` (`NOP` = invisible co
 
 Actions: `command` (run by the player, without `/`), `message`, `sound`, `open` (another menu), `close`.
 `{player}` is replaced in `value`. Commands never run from the console.
+
+## Script
+```json
+"script": {
+  "open": ["text 4 &eHello"],
+  "click": ["toggle"],
+  "click 22": ["text 4 &a{slot}", "sound entity.experience_orb.pickup"],
+  "click 45-53": ["message &7Bottom row, {player}"]
+}
+```
+On a click, `click <slots>` wins, then the item's `actions`, then `click`.
+
+| Command | Effect |
+|---|---|
+| `toggle` / `hide` / `show` `[slots]` | without slots, the clicked one. Slots: `4`, `0-8`, `1,2,3`, `all` |
+| `text <slot> <text>` | writes text on a slot; without text, removes it |
+| `message <text>` | chat message |
+| `command <command>` | run by the player, without `/` |
+| `sound <sound>` | plays a sound |
+| `open <menu>` / `close` | changes or closes the menu |
+
+`{player}` and `{slot}` are replaced.

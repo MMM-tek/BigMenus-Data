@@ -15,5 +15,9 @@
       "glow": true
     }
   ],
-  "toggle_hidden": true
+  "script": {
+    "click": [
+      "toggle"
+    ]
+  }
 }
