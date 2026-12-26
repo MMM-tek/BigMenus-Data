@@ -1,0 +1,12 @@
+{
+  "command": "puzzle",
+  "title": "&ePuzzle",
+  "rows": 4,
+  "background": "generic_4",
+  "items": [],
+  "script": {
+    "click": [
+      "puzzle move {slot}"
+    ]
+  }
+}
