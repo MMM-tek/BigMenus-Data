@@ -48,24 +48,26 @@ Item: `slot` (0 to rows*9-1) or `slots` (list), `material` (`NOP` = invisible co
 Actions: `command` (run by the player, without `/`), `message`, `sound`, `open` (another menu), `close`.
 `{player}` is replaced in `value`. Commands never run from the console.
 
-## Script
-```json
-"script": {
-  "open": ["text 4 &eHello"],
-  "click": ["toggle"],
-  "click 22": ["text 4 &a{slot}", "sound entity.experience_orb.pickup"],
-  "click 45-53": ["message &7Bottom row, {player}"]
-}
-```
-On a click, `click <slots>` wins, then the item's `actions`, then `click`.
+## Scripts
 
-| Command | Effect |
-|---|---|
-| `toggle` / `hide` / `show` `[slots]` | without slots, the clicked one. Slots: `4`, `0-8`, `1,2,3`, `all` |
-| `text <slot> <text>` | writes text on a slot; without text, removes it |
-| `message <text>` | chat message |
-| `command <command>` | run by the player, without `/` |
-| `sound <sound>` | plays a sound |
-| `open <menu>` / `close` | changes or closes the menu |
+`"script"` has `open` (when the menu opens), `click` (any slot), `click 4` / `click 0-8` (those slots)
+and any other name, which is a function for `run name`. One command per line. `menus/puzzle.json`
+is a whole game written this way.
 
-`{player}` and `{slot}` are replaced.
+| Command | Does |
+| --- | --- |
+| `set x 5` | stores a number in a variable (kept while the menu is open) |
+| `if ...` / `else` / `end` | condition |
+| `for i 0 8` / `end` | loop, both numbers included |
+| `repeat 10` / `end`, `while x < 5` / `end` | other loops |
+| `run name`, `stop` | calls a function, leaves the current one |
+| `put 4 tile 7` | places the item `tile` of `"templates"` with number 7 (`{value}` inside the template) |
+| `swap 4 5`, `remove 0-8` | exchanges or deletes items |
+| `hide`, `show`, `toggle` `[slots]` | covers or uncovers slots |
+| `text 4 Hi` | text on a slot |
+| `message`, `command`, `sound`, `open`, `close` | message, command run as the player, sound, other menu, close |
+
+Expressions: `+ - * / %`, `== != < <= > >=`, `and or not`, `slot` (clicked slot, -1 on open),
+`random(a,b)`, `abs(a)`, `min(a,b)`, `max(a,b)`, `row(s)`, `col(s)`, `slot(row,col)`,
+`value(s)`, `empty(s)`, `hidden(s)`. `{...}` in a command is calculated (`put {i+9} tile {i}`),
+`{player}` is the name. Lines starting with `#` are comments.

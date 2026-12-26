@@ -3,13 +3,74 @@
   "title": "&ePuzzle",
   "rows": 4,
   "background": "generic_4",
-  "items": [],
+  "covers": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9,
+    10,
+    15,
+    16,
+    17,
+    18,
+    19,
+    24,
+    25,
+    26,
+    27,
+    28,
+    33,
+    34,
+    35
+  ],
+  "templates": {
+    "tile": {
+      "material": "PAPER",
+      "amount": "{value}",
+      "name": "&eFicha {value}"
+    }
+  },
   "script": {
     "open": [
-      "puzzle start"
+      "run new"
+    ],
+    "new": [
+      "# Las 15 fichas en orden, en las columnas 2 a 5",
+      "for i 0 14",
+      "put {i/4*9 + i%4 + 2} tile {i+1}",
+      "end",
+      "remove 32",
+      "set hole 32",
+      "# Mezclar con movimientos validos, asi siempre tiene solucion",
+      "repeat 300",
+      "set d random(0,3)",
+      "set r row(hole) + (d == 0) - (d == 1)",
+      "set c col(hole) + (d == 2) - (d == 3)",
+      "if r >= 0 and r <= 3 and c >= 2 and c <= 5",
+      "swap {hole} {slot(r, c)}",
+      "set hole slot(r, c)",
+      "end",
+      "end"
     ],
     "click": [
-      "puzzle move {slot}"
+      "if not empty(slot) and abs(row(slot) - row(hole)) + abs(col(slot) - col(hole)) == 1",
+      "swap {slot} {hole}",
+      "set hole slot",
+      "sound ui.button.click",
+      "run check",
+      "end"
+    ],
+    "check": [
+      "for i 0 14",
+      "if value(i/4*9 + i%4 + 2) != i+1",
+      "stop",
+      "end",
+      "end",
+      "message &aPuzzle resuelto, {player}!",
+      "sound entity.player.levelup",
+      "close"
     ]
   }
 }
