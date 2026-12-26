@@ -20,6 +20,11 @@
       "name": "profile",
       "type": "menu",
       "file": "menus/profile.json"
+    },
+    {
+      "name": "puzzle",
+      "type": "menu",
+      "file": "menus/puzzle.json"
     }
   ]
 }
