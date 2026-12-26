@@ -29,7 +29,7 @@
     "tile": {
       "material": "PAPER",
       "amount": "{value}",
-      "name": "&eFicha {value}"
+      "name": "&eTile {value}"
     }
   },
   "script": {
@@ -37,13 +37,13 @@
       "run new"
     ],
     "new": [
-      "# Las 15 fichas en orden, en las columnas 2 a 5",
+      "# The 15 tiles in order, on columns 2 to 5",
       "for i 0 14",
       "put {i/4*9 + i%4 + 2} tile {i+1}",
       "end",
       "remove 32",
       "set hole 32",
-      "# Mezclar con movimientos validos, asi siempre tiene solucion",
+      "# Shuffle with valid moves, so it can always be solved",
       "repeat 300",
       "set d random(0,3)",
       "set r row(hole) + (d == 0) - (d == 1)",
@@ -68,7 +68,7 @@
       "stop",
       "end",
       "end",
-      "message &aPuzzle resuelto, {player}!",
+      "message &aPuzzle solved, {player}!",
       "sound entity.player.levelup",
       "close"
     ]
