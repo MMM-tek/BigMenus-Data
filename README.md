@@ -34,6 +34,7 @@ Vertical position is `ascent` in `assets/minecraft/font/default.json` (BigMenusT
 | `command` | command (or list) that opens the menu, e.g. `"profile"`; `/profile <player>` shows another player |
 | `permission` | permission needed for `command` |
 | `head` / `status` | `{"x": 13}`: face and online/offline dot of the player; `{target}` and `{status}` work in the menu |
+| `texts` with `x`, `y` | `{"x": 88, "y": 46, "center": true, "text": "Hi"}`: text at a pixel; `y` is 22, 40, 58, 76, 94, 112 or one of `text_y` in config.json |
 | `script` | commands run on open or click, see below |
 | `toasts` | list of slots drawn as a panel with `toast_1`-`toast_9`; use blocks of at least 2x2 |
 | `texts` | list of `{"slot": n, "text": "&e100$"}`, written with the Minecraft letters |

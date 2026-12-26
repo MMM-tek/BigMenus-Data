@@ -1,6 +1,6 @@
 {
   "command": "profile",
-  "title": "&8PROFILE",
+  "title": "",
   "rows": 5,
   "background": "profile",
   "head": {
@@ -11,15 +11,27 @@
   },
   "texts": [
     {
-      "slot": 12,
+      "x": 88,
+      "y": 4,
+      "center": true,
+      "text": "&8PROFILE"
+    },
+    {
+      "x": 88,
+      "y": 46,
+      "center": true,
       "text": "&7{target}"
     },
     {
-      "slot": 21,
+      "x": 88,
+      "y": 58,
+      "center": true,
       "text": "&fDEFAULT"
     },
     {
-      "slot": 30,
+      "x": 88,
+      "y": 70,
+      "center": true,
       "text": "&a{status}"
     }
   ],
@@ -42,30 +54,6 @@
       "lore": [
         "&7Profile of {target}"
       ]
-    },
-    {
-      "slots": [
-        17
-      ],
-      "material": "PAPER",
-      "model": "bigmenus:empty",
-      "name": "&6Videos"
-    },
-    {
-      "slots": [
-        26
-      ],
-      "material": "PAPER",
-      "model": "bigmenus:empty",
-      "name": "&3Live"
-    },
-    {
-      "slots": [
-        35
-      ],
-      "material": "PAPER",
-      "model": "bigmenus:empty",
-      "name": "&eChat"
     },
     {
       "slots": [
@@ -110,15 +98,6 @@
     ],
     "click 8": [
       "message &7Profile of {target}: {status}"
-    ],
-    "click 17": [
-      "message &7Add your video link here"
-    ],
-    "click 26": [
-      "message &7Add your live link here"
-    ],
-    "click 35": [
-      "message &7Add your chat link here"
     ],
     "click 36,37": [
       "message &7Settings: coming soon"
