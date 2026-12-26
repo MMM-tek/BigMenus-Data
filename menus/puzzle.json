@@ -5,6 +5,9 @@
   "background": "generic_4",
   "items": [],
   "script": {
+    "open": [
+      "puzzle start"
+    ],
     "click": [
       "puzzle move {slot}"
     ]
