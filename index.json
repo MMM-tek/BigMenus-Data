@@ -15,6 +15,11 @@
       "name": "info",
       "type": "menu",
       "file": "menus/info.json"
+    },
+    {
+      "name": "profile",
+      "type": "menu",
+      "file": "menus/profile.json"
     }
   ]
 }

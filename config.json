@@ -53,6 +53,12 @@
       "char": "\uf836",
       "width": 176,
       "x": -8
+    },
+    "profile": {
+      "char": "\uf802",
+      "width": 176,
+      "x": -8,
+      "title_center": 88
     }
   },
   "covers": [

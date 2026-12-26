@@ -1,0 +1,136 @@
+{
+  "command": "profile",
+  "title": "&8PROFILE",
+  "rows": 5,
+  "background": "profile",
+  "head": {
+    "x": 13
+  },
+  "status": {
+    "x": 42
+  },
+  "texts": [
+    {
+      "slot": 12,
+      "text": "&7{target}"
+    },
+    {
+      "slot": 21,
+      "text": "&fDEFAULT"
+    },
+    {
+      "slot": 30,
+      "text": "&a{status}"
+    }
+  ],
+  "items": [
+    {
+      "slots": [
+        0
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&cClose"
+    },
+    {
+      "slots": [
+        8
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&eInfo",
+      "lore": [
+        "&7Profile of {target}"
+      ]
+    },
+    {
+      "slots": [
+        17
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&6Videos"
+    },
+    {
+      "slots": [
+        26
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&3Live"
+    },
+    {
+      "slots": [
+        35
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&eChat"
+    },
+    {
+      "slots": [
+        36,
+        37
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&aSettings"
+    },
+    {
+      "slots": [
+        38,
+        39
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&aItems"
+    },
+    {
+      "slots": [
+        41,
+        42
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&aStatistics"
+    },
+    {
+      "slots": [
+        43,
+        44
+      ],
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&aTrophies"
+    }
+  ],
+  "script": {
+    "click 0": [
+      "close"
+    ],
+    "click 8": [
+      "message &7Profile of {target}: {status}"
+    ],
+    "click 17": [
+      "message &7Add your video link here"
+    ],
+    "click 26": [
+      "message &7Add your live link here"
+    ],
+    "click 35": [
+      "message &7Add your chat link here"
+    ],
+    "click 36,37": [
+      "message &7Settings: coming soon"
+    ],
+    "click 38,39": [
+      "message &7Items: coming soon"
+    ],
+    "click 41,42": [
+      "message &7Statistics: coming soon"
+    ],
+    "click 43,44": [
+      "message &7Trophies: coming soon"
+    ]
+  }
+}
