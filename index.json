@@ -25,6 +25,11 @@
       "name": "puzzle",
       "type": "menu",
       "file": "menus/puzzle.json"
+    },
+    {
+      "name": "minimap",
+      "type": "menu",
+      "file": "menus/minimap.json"
     }
   ]
 }

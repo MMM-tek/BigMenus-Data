@@ -71,3 +71,22 @@ Expressions: `+ - * / %`, `== != < <= > >=`, `and or not`, `slot` (clicked slot,
 `random(a,b)`, `abs(a)`, `min(a,b)`, `max(a,b)`, `row(s)`, `col(s)`, `slot(row,col)`,
 `value(s)`, `empty(s)`, `hidden(s)`. `{...}` in a command is calculated (`put {i+9} tile {i}`),
 `{player}` is the name. Lines starting with `#` are comments.
+
+### Screen, events and the world
+
+| Key / command | Does |
+| --- | --- |
+| `"screen": {"x": 34, "y": 17, "width": 27, "height": 27}` | a drawing area of 4x4 pixels (at most 40x27) |
+| `pixel x y color`, `rect x y w h color`, `clear` | draws; color is `#ff0000` or a number, -1 erases |
+| `"tick"` script, `"tick_rate": 10` | runs again every 10 ticks (20 = one second) |
+| `after 40 name` | runs the function `name` 40 ticks later, if the menu is still open |
+| `"key 1"`...`"key 9"`, `"key f"`, `"key q"` | key pressed with the mouse over a slot |
+| `right` | 1 if the last click was a right click |
+| `actionbar text` | text above the hotbar |
+| `break` | leaves a loop |
+| `saved_...` variables | kept per player and menu (`plugins/BigMenus/saved.yml`) |
+
+Functions: `px() py() pz()`, `dirx() dirz()`, `health() food() level()`, `online()`, `time()` (seconds),
+`blockcolor(x,z)` and `height(x,z)` (-1 if the chunk is not loaded), `shade(color,percent)`,
+`players()`, `playerx(i)`, `playerz(i)` (other players in your world; sneaking, invisible and
+spectator players are not listed), `sign(a)`, `width()`, `height_of_screen()`. Numbers can be `0xff0000`.

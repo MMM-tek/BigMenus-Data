@@ -1,0 +1,129 @@
+{
+  "command": "minimap",
+  "title": "&8Minimap",
+  "rows": 6,
+  "background": "generic_6",
+  "screen": {
+    "x": 34,
+    "y": 17,
+    "width": 27,
+    "height": 27
+  },
+  "tick_rate": 10,
+  "items": [
+    {
+      "slot": 0,
+      "material": "SPYGLASS",
+      "name": "&aZoom in"
+    },
+    {
+      "slot": 9,
+      "material": "MAP",
+      "name": "&cZoom out"
+    },
+    {
+      "slot": 8,
+      "material": "COMPASS",
+      "name": "&eWaypoint",
+      "lore": [
+        "&7Click the map to set it",
+        "&7Right click to remove it"
+      ]
+    },
+    {
+      "slot": 53,
+      "material": "BARRIER",
+      "name": "&cClose"
+    }
+  ],
+  "script": {
+    "open": [
+      "set scale 2",
+      "set marked 0",
+      "run draw"
+    ],
+    "tick": [
+      "run draw"
+    ],
+    "draw": [
+      "# Terrain: one pixel every <scale> blocks, you are in the middle",
+      "for y 0 26",
+      "for x 0 26",
+      "set wx px() + (x - 13) * scale",
+      "set wz pz() + (y - 13) * scale",
+      "set c blockcolor(wx, wz)",
+      "if c < 0",
+      "set c 0x202020",
+      "else",
+      "if height(wx, wz) < height(wx, wz - scale)",
+      "set c shade(c, 80)",
+      "end",
+      "end",
+      "pixel {x} {y} {c}",
+      "end",
+      "end",
+      "# Other players in red",
+      "set n players()",
+      "set i 0",
+      "while i < n",
+      "set x 13 + (playerx(i) - px()) / scale",
+      "set y 13 + (playerz(i) - pz()) / scale",
+      "rect {x} {y} 2 2 #ff3030",
+      "set i i + 1",
+      "end",
+      "if marked",
+      "run waypoint",
+      "end",
+      "# You, with the direction you look at",
+      "rect 12 12 3 3 #000000",
+      "pixel 13 13 #ffffff",
+      "pixel {13 + dirx() * 2} {13 + dirz() * 2} #ffffff"
+    ],
+    "waypoint": [
+      "set x max(0, min(26, 13 + (goalx - px()) / scale))",
+      "set y max(0, min(26, 13 + (goalz - pz()) / scale))",
+      "rect {x - 1} {y - 1} 3 3 #ffe000",
+      "actionbar &eWaypoint: {abs(goalx - px()) + abs(goalz - pz())} blocks"
+    ],
+    "click": [
+      "# Where the clicked slot falls on the screen",
+      "set x (col(slot) * 18 + 16 - 34) / 4",
+      "set y (row(slot) * 18 + 8) / 4",
+      "if col(slot) >= 1 and col(slot) <= 7",
+      "if right",
+      "set marked 0",
+      "else",
+      "set goalx px() + (x - 13) * scale",
+      "set goalz pz() + (y - 13) * scale",
+      "set marked 1",
+      "end",
+      "sound ui.button.click",
+      "run draw",
+      "end"
+    ],
+    "click 0": [
+      "set scale max(1, scale - 1)",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 9": [
+      "set scale min(8, scale + 1)",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 8": [
+      "# Info only"
+    ],
+    "click 53": [
+      "close"
+    ],
+    "key 1": [
+      "set scale max(1, scale - 1)",
+      "run draw"
+    ],
+    "key 2": [
+      "set scale min(8, scale + 1)",
+      "run draw"
+    ]
+  }
+}
