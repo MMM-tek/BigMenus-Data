@@ -1,7 +1,7 @@
 {
   "title": "&2Shop",
   "rows": 6,
-  "background": "cofre_doble",
+  "background": "double_chest",
   "open_sound": "block.chest.open",
   "items": [
     {

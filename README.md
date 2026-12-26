@@ -27,7 +27,7 @@ Vertical position is `ascent` in `assets/minecraft/font/default.json` (BigMenusT
 |---|---|
 | `title` | title, with `&` color codes |
 | `rows` | 1-6 |
-| `background` | id from `config.json`; `cofre_doble` is made for 6 rows; if omitted, the generic chest image for `rows` is used |
+| `background` | id from `config.json`; `double_chest` is made for 6 rows; if omitted, the generic chest image for `rows` is used |
 | `title_x` | moves the title text, in pixels |
 | `covers` | list of slots whose square is hidden; an item in that slot is drawn on top |
 | `open_sound` | sound played on open |
