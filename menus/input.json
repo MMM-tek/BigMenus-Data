@@ -3,6 +3,76 @@
   "title": "&8Input",
   "rows": 6,
   "background": "generic_6",
+  "templates": {
+    "key": {
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&f{value}"
+    },
+    "display": {
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&e{text}"
+    }
+  },
+  "script": {
+    "open": [
+      "set text ''",
+      "run update"
+    ],
+    "update": [
+      "put 49 display {text}",
+      "text 49 &e{text}"
+    ],
+    "click 0": ["set text text + 'Q'", "run update"],
+    "click 1": ["set text text + 'W'", "run update"],
+    "click 2": ["set text text + 'E'", "run update"],
+    "click 3": ["set text text + 'R'", "run update"],
+    "click 4": ["set text text + 'T'", "run update"],
+    "click 5": ["set text text + 'Y'", "run update"],
+    "click 6": ["set text text + 'U'", "run update"],
+    "click 7": ["set text text + 'I'", "run update"],
+    "click 8": ["set text text + 'O'", "run update"],
+    "click 9": ["set text text + 'P'", "run update"],
+    "click 10": ["set text text + 'A'", "run update"],
+    "click 11": ["set text text + 'S'", "run update"],
+    "click 12": ["set text text + 'D'", "run update"],
+    "click 13": ["set text text + 'F'", "run update"],
+    "click 14": ["set text text + 'G'", "run update"],
+    "click 15": ["set text text + 'H'", "run update"],
+    "click 16": ["set text text + 'J'", "run update"],
+    "click 17": ["set text text + 'K'", "run update"],
+    "click 18": ["set text text + 'L'", "run update"],
+    "click 19": ["set text text + 'Z'", "run update"],
+    "click 20": ["set text text + 'X'", "run update"],
+    "click 21": ["set text text + 'C'", "run update"],
+    "click 22": ["set text text + 'V'", "run update"],
+    "click 23": ["set text text + 'B'", "run update"],
+    "click 24": ["set text text + 'N'", "run update"],
+    "click 25": ["set text text + 'M'", "run update"],
+    "click 27": ["set text text + '1'", "run update"],
+    "click 28": ["set text text + '2'", "run update"],
+    "click 29": ["set text text + '3'", "run update"],
+    "click 30": ["set text text + '4'", "run update"],
+    "click 31": ["set text text + '5'", "run update"],
+    "click 32": ["set text text + '6'", "run update"],
+    "click 33": ["set text text + '7'", "run update"],
+    "click 34": ["set text text + '8'", "run update"],
+    "click 35": ["set text text + '9'", "run update"],
+    "click 36": ["set text text + '0'", "run update"],
+    "click 45": [
+      "if length(text) > 0",
+      "set text substring(text, 0, length(text) - 1)",
+      "run update",
+      "end"
+    ],
+    "click 46": ["set text text + ' '", "run update"],
+    "click 47": [
+      "message &aYou wrote: &f{text}",
+      "close"
+    ],
+    "click 53": ["set text ''", "run update"]
+  },
   "items": [
     {"slots": [0], "material": "PAPER", "model": "bigmenus:empty", "name": "&fQ"},
     {"slots": [1], "material": "PAPER", "model": "bigmenus:empty", "name": "&fW"},
@@ -14,7 +84,6 @@
     {"slots": [7], "material": "PAPER", "model": "bigmenus:empty", "name": "&fI"},
     {"slots": [8], "material": "PAPER", "model": "bigmenus:empty", "name": "&fO"},
     {"slots": [9], "material": "PAPER", "model": "bigmenus:empty", "name": "&fP"},
-
     {"slots": [10], "material": "PAPER", "model": "bigmenus:empty", "name": "&fA"},
     {"slots": [11], "material": "PAPER", "model": "bigmenus:empty", "name": "&fS"},
     {"slots": [12], "material": "PAPER", "model": "bigmenus:empty", "name": "&fD"},
@@ -24,7 +93,6 @@
     {"slots": [16], "material": "PAPER", "model": "bigmenus:empty", "name": "&fJ"},
     {"slots": [17], "material": "PAPER", "model": "bigmenus:empty", "name": "&fK"},
     {"slots": [18], "material": "PAPER", "model": "bigmenus:empty", "name": "&fL"},
-
     {"slots": [19], "material": "PAPER", "model": "bigmenus:empty", "name": "&fZ"},
     {"slots": [20], "material": "PAPER", "model": "bigmenus:empty", "name": "&fX"},
     {"slots": [21], "material": "PAPER", "model": "bigmenus:empty", "name": "&fC"},
@@ -32,7 +100,6 @@
     {"slots": [23], "material": "PAPER", "model": "bigmenus:empty", "name": "&fB"},
     {"slots": [24], "material": "PAPER", "model": "bigmenus:empty", "name": "&fN"},
     {"slots": [25], "material": "PAPER", "model": "bigmenus:empty", "name": "&fM"},
-
     {"slots": [27], "material": "PAPER", "model": "bigmenus:empty", "name": "&71"},
     {"slots": [28], "material": "PAPER", "model": "bigmenus:empty", "name": "&72"},
     {"slots": [29], "material": "PAPER", "model": "bigmenus:empty", "name": "&73"},
@@ -43,53 +110,11 @@
     {"slots": [34], "material": "PAPER", "model": "bigmenus:empty", "name": "&78"},
     {"slots": [35], "material": "PAPER", "model": "bigmenus:empty", "name": "&79"},
     {"slots": [36], "material": "PAPER", "model": "bigmenus:empty", "name": "&70"},
-
     {"slots": [45], "material": "PAPER", "model": "bigmenus:empty", "name": "&cBack"},
     {"slots": [46], "material": "PAPER", "model": "bigmenus:empty", "name": "&eSpace"},
     {"slots": [47], "material": "PAPER", "model": "bigmenus:empty", "name": "&aSend"},
+    {"slots": [49], "material": "PAPER", "model": "bigmenus:empty", "name": "&7..."},
     {"slots": [53], "material": "PAPER", "model": "bigmenus:empty", "name": "&7Clear"}
   ],
-  "script": {
-    "click 0": ["input append Q"],
-    "click 1": ["input append W"],
-    "click 2": ["input append E"],
-    "click 3": ["input append R"],
-    "click 4": ["input append T"],
-    "click 5": ["input append Y"],
-    "click 6": ["input append U"],
-    "click 7": ["input append I"],
-    "click 8": ["input append O"],
-    "click 9": ["input append P"],
-    "click 10": ["input append A"],
-    "click 11": ["input append S"],
-    "click 12": ["input append D"],
-    "click 13": ["input append F"],
-    "click 14": ["input append G"],
-    "click 15": ["input append H"],
-    "click 16": ["input append J"],
-    "click 17": ["input append K"],
-    "click 18": ["input append L"],
-    "click 19": ["input append Z"],
-    "click 20": ["input append X"],
-    "click 21": ["input append C"],
-    "click 22": ["input append V"],
-    "click 23": ["input append B"],
-    "click 24": ["input append N"],
-    "click 25": ["input append M"],
-    "click 27": ["input append 1"],
-    "click 28": ["input append 2"],
-    "click 29": ["input append 3"],
-    "click 30": ["input append 4"],
-    "click 31": ["input append 5"],
-    "click 32": ["input append 6"],
-    "click 33": ["input append 7"],
-    "click 34": ["input append 8"],
-    "click 35": ["input append 9"],
-    "click 36": ["input append 0"],
-    "click 45": ["input backspace"],
-    "click 46": ["input append space"],
-    "click 47": ["input send"],
-    "click 53": ["input clear"]
-  },
   "close": 0
 }
