@@ -2,7 +2,7 @@
   "command": "minimap",
   "title": "&8Minimap",
   "rows": 6,
-  "background": "generic_6",
+  "background": "bigmenus_54",
   "screen": {
     "x": 34,
     "y": 17,

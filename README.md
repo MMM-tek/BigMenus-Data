@@ -111,3 +111,5 @@ Images: `close`, `info`, `switch_on`, `switch_off`, `slot` (`none` removes one).
 Backgrounds `panel_3` to `panel_6` are chests without slot squares.
 
 Profile buttons are sprites too: `settings_button`, `items_button`, `statistics_button` and `trophy_button` (two slots wide). The profile has no background image: it is `panel_5` + `banner` + a box painted with `screen`.
+
+Every menu uses the Big Menus image of its size by default (`bigmenus_9` to `bigmenus_54`, PNGs `BigMenus/bigmenus_<slots>_gui.png` in the textures repo).

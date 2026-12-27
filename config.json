@@ -73,6 +73,42 @@
       "char": "\uf806",
       "width": 176,
       "x": -8
+    },
+    "bigmenus_9": {
+      "char": "\uf807",
+      "width": 176,
+      "x": -8,
+      "title_center": 88
+    },
+    "bigmenus_18": {
+      "char": "\uf808",
+      "width": 176,
+      "x": -8,
+      "title_center": 88
+    },
+    "bigmenus_27": {
+      "char": "\uf809",
+      "width": 176,
+      "x": -8,
+      "title_center": 88
+    },
+    "bigmenus_36": {
+      "char": "\uf80a",
+      "width": 176,
+      "x": -8,
+      "title_center": 88
+    },
+    "bigmenus_45": {
+      "char": "\uf80b",
+      "width": 176,
+      "x": -8,
+      "title_center": 88
+    },
+    "bigmenus_54": {
+      "char": "\uf801",
+      "width": 176,
+      "x": -8,
+      "title_center": 88
     }
   },
   "covers": [
