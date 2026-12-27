@@ -93,8 +93,8 @@ spectator players are not listed), `sign(a)`, `width()`, `height_of_screen()`. N
 
 ### Settings and database
 
-`/bm settings` (admins) switches the modules: database, resource pack, menu commands and live menus.
-The database module needs a running MariaDB server; set it in `config.yml`. With it:
+`/bm settings` (admins) turns the database module on and off.
+The plugin creates `plugins/BigMenus/bigmenus.db` on its own. To use your own MariaDB server instead, set `database.type: mariadb` in `config.yml`. With the database on:
 
 | Script | Does |
 | --- | --- |
