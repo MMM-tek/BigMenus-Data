@@ -90,3 +90,24 @@ Functions: `px() py() pz()`, `dirx() dirz()`, `health() food() level()`, `online
 `blockcolor(x,z)` and `height(x,z)` (-1 if the chunk is not loaded), `shade(color,percent)`,
 `players()`, `playerx(i)`, `playerz(i)` (other players in your world; sneaking, invisible and
 spectator players are not listed), `sign(a)`, `width()`, `height_of_screen()`. Numbers can be `0xff0000`.
+
+### Settings and database
+
+`/bm settings` (admins) switches the modules: database, resource pack, menu commands and live menus.
+The database module needs a running MariaDB server; set it in `config.yml`. With it:
+
+| Script | Does |
+| --- | --- |
+| `global_...` variables | shared by all players, per menu |
+| `top saved_name 5` (`asc`) | chat leaderboard of a saved variable |
+| `opens()`, `total_opens()` | times this menu was opened by the player / by anyone |
+| `database()` | 1 if the database is connected (works without it) |
+
+### Buttons and images, in any menu
+
+`"close": 0`, `"info": {"slot": 8, "lines": ["&7Help"]}`, `"banner": "TITLE"`,
+`"sprites": [{"slot": 10, "image": "slot"}]` and the command `sprite 19 switch_on`.
+Images: `close`, `info`, `switch_on`, `switch_off`, `slot` (`none` removes one).
+Backgrounds `panel_3` to `panel_6` are chests without slot squares.
+
+Profile buttons are sprites too: `settings_button`, `items_button`, `statistics_button` and `trophy_button` (two slots wide). The profile has no background image: it is `panel_5` + `banner` + a box painted with `screen`.

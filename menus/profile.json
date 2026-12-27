@@ -2,7 +2,7 @@
   "command": "profile",
   "title": "",
   "rows": 5,
-  "background": "profile",
+  "background": "panel_5",
   "head": {
     "x": 13
   },
@@ -10,12 +10,6 @@
     "x": 42
   },
   "texts": [
-    {
-      "x": 88,
-      "y": 5,
-      "center": true,
-      "text": "&8PROFILE"
-    },
     {
       "x": 88,
       "y": 46,
@@ -36,25 +30,6 @@
     }
   ],
   "items": [
-    {
-      "slots": [
-        0
-      ],
-      "material": "PAPER",
-      "model": "bigmenus:empty",
-      "name": "&cClose"
-    },
-    {
-      "slots": [
-        8
-      ],
-      "material": "PAPER",
-      "model": "bigmenus:empty",
-      "name": "&eInfo",
-      "lore": [
-        "&7Profile of {target}"
-      ]
-    },
     {
       "slots": [
         36,
@@ -93,11 +68,9 @@
     }
   ],
   "script": {
-    "click 0": [
-      "close"
-    ],
-    "click 8": [
-      "message &7Profile of {target}: {status}"
+    "open": [
+      "rect 1 0 38 13 0x212121",
+      "rect 0 1 40 11 0x212121"
     ],
     "click 36,37": [
       "message &7Settings: coming soon"
@@ -111,5 +84,37 @@
     "click 43,44": [
       "message &7Trophies: coming soon"
     ]
-  }
+  },
+  "close": 0,
+  "info": {
+    "slot": 8,
+    "lines": [
+      "&7Profile of {target}: {status}"
+    ]
+  },
+  "banner": "PROFILE",
+  "screen": {
+    "x": 8,
+    "y": 37,
+    "width": 40,
+    "height": 13
+  },
+  "sprites": [
+    {
+      "slot": 36,
+      "image": "settings_button"
+    },
+    {
+      "slot": 38,
+      "image": "items_button"
+    },
+    {
+      "slot": 41,
+      "image": "statistics_button"
+    },
+    {
+      "slot": 43,
+      "image": "trophy_button"
+    }
+  ]
 }

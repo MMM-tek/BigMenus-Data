@@ -54,11 +54,25 @@
       "width": 176,
       "x": -8
     },
-    "profile": {
-      "char": "\uf802",
+    "panel_3": {
+      "char": "\uf803",
       "width": 176,
-      "x": -8,
-      "title_center": 88
+      "x": -8
+    },
+    "panel_4": {
+      "char": "\uf804",
+      "width": 176,
+      "x": -8
+    },
+    "panel_5": {
+      "char": "\uf805",
+      "width": 176,
+      "x": -8
+    },
+    "panel_6": {
+      "char": "\uf806",
+      "width": 176,
+      "x": -8
     }
   },
   "covers": [
