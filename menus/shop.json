@@ -5,21 +5,6 @@
   "open_sound": "block.chest.open",
   "items": [
     {
-      "slot": 20,
-      "material": "BREAD",
-      "amount": 16,
-      "name": "&6Food",
-      "lore": [
-        "&7Click to check your balance"
-      ],
-      "actions": [
-        {
-          "type": "command",
-          "value": "balance"
-        }
-      ]
-    },
-    {
       "slot": 24,
       "material": "DIAMOND_SWORD",
       "name": "&bWeapons",
@@ -54,13 +39,63 @@
           "type": "close"
         }
       ]
+    },
+    {
+      "slot": 20,
+      "material": "BREAD",
+      "amount": 16,
+      "name": "&6Buy 16 bread",
+      "price": 20,
+      "actions": [
+        {
+          "type": "give",
+          "value": "BREAD 16"
+        }
+      ]
+    },
+    {
+      "slot": 22,
+      "material": "DIAMOND",
+      "name": "&bSell 1 diamond",
+      "lore": [
+        "&7You get &a100"
+      ],
+      "cost": "DIAMOND 1",
+      "actions": [
+        {
+          "type": "money",
+          "value": "100"
+        }
+      ]
+    },
+    {
+      "slot": 31,
+      "material": "CHEST",
+      "name": "&aDaily kit",
+      "cooldown": "1d",
+      "actions": [
+        {
+          "type": "give",
+          "value": "COOKED_BEEF 8"
+        },
+        {
+          "type": "message",
+          "value": "&aEnjoy your kit!"
+        }
+      ]
     }
   ],
   "title_x": 0,
   "toasts": [
-    0, 1, 2,
-    9, 10, 11,
-    18, 19, 20
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    18,
+    19,
+    20
   ],
   "texts": [
     {
