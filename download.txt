@@ -1,1 +1,1 @@
-https://cdn.modrinth.com/data/D6pL0jgy/versions/AdqSNyM7/BigMenusTextures.zip?mr_download_reason=standalone
+modrinth:D6pL0jgy
