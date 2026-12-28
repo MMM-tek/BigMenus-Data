@@ -30,6 +30,11 @@
       "name": "minimap",
       "type": "menu",
       "file": "menus/minimap.json"
+    },
+    {
+      "name": "mapart",
+      "type": "menu",
+      "file": "menus/mapart.json"
     }
   ]
 }

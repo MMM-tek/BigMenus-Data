@@ -1,0 +1,308 @@
+{
+  "command": "mapart",
+  "title": "&8Map Art",
+  "rows": 6,
+  "background": "bigmenus_54",
+  "art": true,
+  "items": [
+    {
+      "slot": 6,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fBlack"
+    },
+    {
+      "slot": 7,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fWhite"
+    },
+    {
+      "slot": 8,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fGray"
+    },
+    {
+      "slot": 15,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fRed"
+    },
+    {
+      "slot": 16,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fOrange"
+    },
+    {
+      "slot": 17,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fYellow"
+    },
+    {
+      "slot": 24,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fGreen"
+    },
+    {
+      "slot": 25,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fLight blue"
+    },
+    {
+      "slot": 26,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fBlue"
+    },
+    {
+      "slot": 33,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fPurple"
+    },
+    {
+      "slot": 34,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fPink"
+    },
+    {
+      "slot": 35,
+      "material": "PAPER",
+      "model": "bigmenus:empty",
+      "name": "&fBrown"
+    },
+    {
+      "slot": 43,
+      "material": "SPONGE",
+      "name": "&fEraser",
+      "lore": [
+        "&7Paints white"
+      ]
+    },
+    {
+      "slot": 44,
+      "material": "ARROW",
+      "name": "&eUndo"
+    },
+    {
+      "slot": 51,
+      "material": "SPYGLASS",
+      "name": "&aWhole picture",
+      "lore": [
+        "&7Back to the 6x6 zones"
+      ]
+    },
+    {
+      "slot": 52,
+      "material": "TNT",
+      "name": "&cClear",
+      "lore": [
+        "&7Right click to erase everything"
+      ]
+    },
+    {
+      "slot": 53,
+      "material": "FILLED_MAP",
+      "name": "&6Get map",
+      "lore": [
+        "&7Gives you a map with your picture"
+      ]
+    }
+  ],
+  "templates": {
+    "pencil": {
+      "material": "FEATHER",
+      "name": "&ePencil",
+      "lore": [
+        "&7Click to use the bucket"
+      ]
+    },
+    "bucket": {
+      "material": "BUCKET",
+      "name": "&eBucket",
+      "lore": [
+        "&7Click to use the pencil"
+      ]
+    }
+  },
+  "script": {
+    "open": [
+      "set view 0",
+      "set tool 0",
+      "set color 0x1d1d21",
+      "set chosen 6",
+      "run draw"
+    ],
+    "draw": [
+      "# The six palette rows on the right",
+      "cell 6 0x1d1d21",
+      "cell 7 0xffffff",
+      "cell 8 0x8a8a8a",
+      "cell 15 0xd02f2f",
+      "cell 16 0xf5871f",
+      "cell 17 0xfed83d",
+      "cell 24 0x5da52a",
+      "cell 25 0x3ab3da",
+      "cell 26 0x3c44aa",
+      "cell 33 0x8932b8",
+      "cell 34 0xf38baa",
+      "cell 35 0x835432",
+      "mark {chosen}",
+      "if tool == 1",
+      "put 42 bucket",
+      "else",
+      "put 42 pencil",
+      "end",
+      "run canvas"
+    ],
+    "canvas": [
+      "# view 0: the whole picture. view 1: one zone, each slot is a pixel",
+      "if view == 0",
+      "for r 0 5",
+      "for c 0 5",
+      "cell {slot(r,c)} -1",
+      "end",
+      "end",
+      "thumb 0",
+      "else",
+      "thumb off",
+      "for r 0 5",
+      "for c 0 5",
+      "set paint art(zx * 6 + c, zy * 6 + r)",
+      "cell {slot(r,c)} {paint}",
+      "end",
+      "end",
+      "end"
+    ],
+    "click 0-5,9-14,18-23,27-32,36-41,45-50": [
+      "if view == 0",
+      "set zx col(slot)",
+      "set zy row(slot)",
+      "set view 1",
+      "sound ui.button.click",
+      "else",
+      "set x zx * 6 + col(slot)",
+      "set y zy * 6 + row(slot)",
+      "if tool == 1",
+      "artfill {x} {y} {color}",
+      "else",
+      "art {x} {y} {color}",
+      "end",
+      "sound block.wool.place",
+      "end",
+      "run canvas"
+    ],
+    "click 42": [
+      "set tool 1 - tool",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 43": [
+      "set color 0xffffff",
+      "set chosen 7",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 44": [
+      "artundo",
+      "sound ui.button.click",
+      "run canvas"
+    ],
+    "click 51": [
+      "set view 0",
+      "sound ui.button.click",
+      "run canvas"
+    ],
+    "click 52": [
+      "if right",
+      "artrect 0 0 36 36 0xffffff",
+      "sound entity.generic.explode",
+      "run canvas",
+      "end"
+    ],
+    "click 53": [
+      "cooldown map 10s",
+      "givemap &6Map art",
+      "sound entity.item.pickup",
+      "message &aThere is your map."
+    ],
+    "click 6": [
+      "set color 0x1d1d21",
+      "set chosen 6",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 7": [
+      "set color 0xffffff",
+      "set chosen 7",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 8": [
+      "set color 0x8a8a8a",
+      "set chosen 8",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 15": [
+      "set color 0xd02f2f",
+      "set chosen 15",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 16": [
+      "set color 0xf5871f",
+      "set chosen 16",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 17": [
+      "set color 0xfed83d",
+      "set chosen 17",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 24": [
+      "set color 0x5da52a",
+      "set chosen 24",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 25": [
+      "set color 0x3ab3da",
+      "set chosen 25",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 26": [
+      "set color 0x3c44aa",
+      "set chosen 26",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 33": [
+      "set color 0x8932b8",
+      "set chosen 33",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 34": [
+      "set color 0xf38baa",
+      "set chosen 34",
+      "sound ui.button.click",
+      "run draw"
+    ],
+    "click 35": [
+      "set color 0x835432",
+      "set chosen 35",
+      "sound ui.button.click",
+      "run draw"
+    ]
+  }
+}
