@@ -1,12 +1,13 @@
 # Big Menus Data
 
-Public configuration files for the Big Menus plugin. The plugin downloads them at
-startup and on `/bm reload`; the menus only with `/bm template download` (GitHub can take a few minutes to serve new changes).
+Menu templates for the Big Menus plugin, downloaded with `/bm template download`. Each plugin
+version uses the files of one commit of this repository, so changes here reach servers with the
+next release.
 
-- `config.json` - space characters and background images.
 - `index.json` - list of menus.
-- `download.txt` - URL of the resource pack.
 - `menus/*.json` - one file per menu.
+- `config.json` and `download.txt` - only read by plugin versions before 1.16; newer ones carry
+  `pack.json` and the resource pack link inside.
 
 ## config.json
 | Key | Meaning |

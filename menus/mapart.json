@@ -81,6 +81,7 @@
       "slot": 43,
       "material": "SPONGE",
       "name": "&fEraser",
+      "model": "bigmenus:eraser",
       "lore": [
         "&7Paints white"
       ]
@@ -88,12 +89,14 @@
     {
       "slot": 44,
       "material": "ARROW",
-      "name": "&eUndo"
+      "name": "&eUndo",
+      "model": "bigmenus:undo"
     },
     {
       "slot": 51,
       "material": "SPYGLASS",
       "name": "&aWhole picture",
+      "model": "bigmenus:picture",
       "lore": [
         "&7Back to the 6x6 zones"
       ]
@@ -102,6 +105,7 @@
       "slot": 52,
       "material": "TNT",
       "name": "&cClear",
+      "model": "bigmenus:clear",
       "lore": [
         "&7Right click to erase everything"
       ]
@@ -110,6 +114,7 @@
       "slot": 53,
       "material": "FILLED_MAP",
       "name": "&6Get map",
+      "model": "bigmenus:getmap",
       "lore": [
         "&7Gives you a map with your picture"
       ]
@@ -119,6 +124,7 @@
     "pencil": {
       "material": "FEATHER",
       "name": "&ePencil",
+      "model": "bigmenus:pencil",
       "lore": [
         "&7Click to use the bucket"
       ]
@@ -126,6 +132,7 @@
     "bucket": {
       "material": "BUCKET",
       "name": "&eBucket",
+      "model": "bigmenus:bucket",
       "lore": [
         "&7Click to use the pencil"
       ]
