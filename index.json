@@ -2,11 +2,6 @@
   "version": 2,
   "files": [
     {
-      "name": "test",
-      "type": "menu",
-      "file": "menus/test.json"
-    },
-    {
       "name": "shop",
       "type": "menu",
       "file": "menus/shop.json"
